@@ -506,30 +506,41 @@ def simulations(NUM_AGENTS):
 
 def main():
     incomes_da = []
-    # incomes_ran = []
-    # incomes_close = []
-    incomes_hypothetically_fair = []
+    incomes_ran = []
+    incomes_close = []
+    incomes_hypothetically_fair_boston = []
+
+    revenue_da = []
+    revenue_ran = []
+    revenue_close = []
+    revenue_boston = []
+    revenue_hypothetically_fair = []
 
     for i in range(5,30):
         results = simulations(i)
         incomes_da.append(results["da"][3])
-        # incomes_ran.append(results["random"][3])
-        # incomes_close.append(results["close"][3])
-        incomes_hypothetically_fair.append(results["boston"][3])
-        
+        incomes_ran.append(results["random"][3])
+        incomes_close.append(results["close"][3])
+        incomes_hypothetically_fair_boston.append(results["boston"][3])
+
+        revenue_da.append(results["da"][0])
+        revenue_ran.append(results["random"][0])
+        revenue_close.append(results["close"][0])
+        revenue_boston.append(results["boston"][0])
+        revenue_hypothetically_fair.append(results["boston"][0])
 
     # Sample data for multiple lines
     x_values = list(range(5, 30))
     y_values1 = incomes_da
-    y_values2 = incomes_hypothetically_fair
-    # y_values3 = incomes_close
-    # y_values4 = incomes_boston
+    y_values2 = incomes_hypothetically_fair_boston
+    y_values3 = incomes_close
+    y_values4 = incomes_ran
 
     # Plotting multiple lines
     plt.plot(x_values, y_values1, label='DA where drivers care more about proximity to passenger')
-    plt.plot(x_values, y_values2, label='DA where drivers care more about dropoff location distance to center')
-    # plt.plot(x_values, y_values3, label='Closeness')
-    # plt.plot(x_values, y_values4, label='Boston')
+    plt.plot(x_values, y_values2, label='DA where drivers care more about dropoff location distance to center(boston)')
+    plt.plot(x_values, y_values3, label='Closeness')
+    plt.plot(x_values, y_values4, label='Random')
 
     # Adding labels and title
     plt.title('SD for different weights')
@@ -539,6 +550,20 @@ def main():
 
     # Display the plot
     plt.show()
+
+    # second figure: total revenue vs number of agents
+    plt.figure()
+    plt.plot(x_values, revenue_da, label='DA revenue')
+    plt.plot(x_values, revenue_boston, label='Boston revenue')
+    plt.plot(x_values, revenue_close, label='Closest revenue')
+    plt.plot(x_values, revenue_ran, label='Random revenue')
+    plt.title('Total revenue by algorithm')
+    plt.xlabel('Number of agents')
+    plt.ylabel('Total revenue')
+    plt.legend()
+    plt.show()
+
+
 
     
 
